@@ -1,0 +1,163 @@
+import SwiftUI
+import PhotosUI
+import TipKit
+
+struct ReceiptListView: View {
+    @State private var viewModel: ReceiptListViewModel
+    @State private var photoItem: PhotosPickerItem?
+    @Environment(\.openURL) private var openURL
+    @State private var isSearchActive = false
+    /// İpuçları sırayla gösterilir: önce "+" düğmesi, sonra liste.
+    @State private var tips = TipGroup(.ordered) {
+        AddReceiptTip()
+        ReceiptRowTip()
+    }
+
+    init(viewModel: ReceiptListViewModel) {
+        _viewModel = State(initialValue: viewModel)
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if !viewModel.isEmpty {
+                    SummaryCard(protectedAmount: viewModel.protectedAmount,
+                                protectedCount: viewModel.protectedCount,
+                                nextName: viewModel.nextExpiring?.productName,
+                                nextDaysLeft: viewModel.nextExpiring?.daysLeft)
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                }
+                if let tip = tips.currentTip as? ReceiptRowTip {
+                    TipView(tip)
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                }
+                section("Yakında bitiyor", viewModel.endingSoon)
+                section("Aktif", viewModel.active)
+                section("Süresi dolanlar", viewModel.expired)
+            }
+            .searchable(text: $viewModel.searchText, isPresented: $isSearchActive,
+                        prompt: Text("Ürün ya da mağaza ara"))
+            .onChange(of: viewModel.searchText) { old, new in
+                // Alandaki ⊗ metnin tamamını birden siler; bunu tek harf silmekten ayırıp aramayı kapatıyoruz.
+                if new.isEmpty && old.count > 1 { isSearchActive = false }
+            }
+            .overlay {
+                if viewModel.isEmpty {
+                    emptyState
+                } else if viewModel.hasNoSearchResults {
+                    ContentUnavailableView.search(text: viewModel.searchText)
+                }
+            }
+            .overlay {
+                if viewModel.isLoadingPhoto {
+                    ProgressView("Fotoğraf hazırlanıyor…")
+                        .padding(24)
+                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                }
+            }
+            .navigationTitle("Fişle")
+            .navigationDestination(for: Receipt.self) { receipt in
+                ReceiptDetailView(viewModel: viewModel.makeDetailViewModel(for: receipt))
+                    .onAppear { ReceiptRowTip().invalidate(reason: .actionPerformed) }
+            }
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Menu {
+                        if let file = viewModel.exportFile {
+                            ShareLink(item: file) {
+                                Label("Kayıtları dışa aktar", systemImage: "square.and.arrow.up")
+                            }
+                        }
+                        Button("Dil", systemImage: "globe", action: viewModel.showLanguageInfo)
+                    } label: {
+                        Image(systemName: "ellipsis.circle")
+                    }
+                }
+                ToolbarItem(placement: .primaryAction) {
+                    Menu {
+                        addButtons
+                    } label: {
+                        Image(systemName: "plus")
+                    }
+                    .popoverTip(tips.currentTip as? AddReceiptTip)
+                }
+            }
+            .sheet(isPresented: $viewModel.isScanTipPresented, onDismiss: viewModel.scanTipDidDismiss) {
+                ScanTipView(hideNextTime: $viewModel.hideScanTipNextTime,
+                            onStart: viewModel.confirmScanTip,
+                            onCancel: viewModel.cancelScanTip)
+            }
+            .fullScreenCover(isPresented: $viewModel.isScannerPresented, onDismiss: viewModel.scannerDidDismiss) {
+                DocumentScanner(onScan: viewModel.didScan, onCancel: viewModel.didCancelScan)
+                    .ignoresSafeArea()
+            }
+            .photosPicker(isPresented: $viewModel.isPhotoPickerPresented, selection: $photoItem, matching: .images)
+            .onChange(of: photoItem) { _, item in
+                guard let item else { return }
+                viewModel.willLoadPhoto()
+                Task {
+                    viewModel.didPickPhoto(try? await item.loadTransferable(type: Data.self))
+                    photoItem = nil
+                }
+            }
+            .sheet(item: $viewModel.formRoute) { route in
+                ReceiptFormView(viewModel: viewModel.makeFormViewModel(for: route))
+            }
+            .alert("Uygulama dili", isPresented: $viewModel.isLanguageInfoPresented) {
+                if let url = viewModel.appSettingsURL {
+                    Button("Ayarları aç") { openURL(url) }
+                }
+                Button("Vazgeç", role: .cancel) {}
+            } message: {
+                Text("Şu an: \(viewModel.currentLanguageName)\n\nDili Ayarlar > Fişle > Dil bölümünden değiştirebilirsin. Bu seçenek görünmüyorsa önce Ayarlar > Genel > Dil ve Bölge'ye İngilizceyi ya da Türkçeyi ekle.")
+            }
+            .onAppear(perform: viewModel.onAppear)
+            .task(id: viewModel.isEmpty) { ReceiptRowTip.hasReceipts = !viewModel.isEmpty }
+        }
+    }
+
+    @ViewBuilder
+    private func section(_ title: LocalizedStringKey, _ items: [Receipt]) -> some View {
+        if !items.isEmpty {
+            Section(title) {
+                ForEach(items) { receipt in
+                    NavigationLink(value: receipt) {
+                        ReceiptRow(receipt: receipt)
+                    }
+                    .swipeActions {
+                        Button("Sil", systemImage: "trash", role: .destructive) { viewModel.delete(receipt) }
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var addButtons: some View {
+        if viewModel.canScanDocuments {
+            Button("Fişi tara", systemImage: "doc.viewfinder") { add(viewModel.startScan) }
+        }
+        Button("Fotoğraftan oku", systemImage: "photo") { add(viewModel.startPhotoPick) }
+        Button("Manuel ekle", systemImage: "square.and.pencil") { add(viewModel.startManualEntry) }
+    }
+
+    /// Kullanıcı ekleme yolunu bulduysa "+" ipucuna gerek kalmaz.
+    private func add(_ action: () -> Void) {
+        AddReceiptTip().invalidate(reason: .actionPerformed)
+        action()
+    }
+
+    private var emptyState: some View {
+        ContentUnavailableView {
+            Label("Henüz kayıt yok", systemImage: "doc.text.viewfinder")
+        } description: {
+            Text("Fişini ya da faturanı ekle, garantisi bitmeden hatırlatalım.")
+        }
+    }
+}
+
+#Preview {
+    ReceiptListView(viewModel: ReceiptListViewModel(store: ReceiptStore.inMemory()))
+}
