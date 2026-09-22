@@ -60,6 +60,17 @@ struct ReceiptDetailView: View {
                         .foregroundStyle(.red)
                         .frame(maxWidth: .infinity)
                 }
+                // Diyalog butona bağlı; iOS 26'da butonun yanında açılır, listenin üstünde değil.
+                .confirmationDialog("Bu kayıt silinsin mi?",
+                                    isPresented: $viewModel.isDeleteConfirmationPresented,
+                                    titleVisibility: .visible) {
+                    Button("Sil", role: .destructive) {
+                        viewModel.delete()
+                        dismiss()
+                    }
+                } message: {
+                    Text("Fiş görseli ve hatırlatmalar da silinir.")
+                }
             }
             .listRowBackground(Color.red.opacity(0.12))
         }
@@ -75,16 +86,6 @@ struct ReceiptDetailView: View {
             if let image = viewModel.image {
                 ReceiptImageViewer(image: image)
             }
-        }
-        .confirmationDialog("Bu kayıt silinsin mi?",
-                            isPresented: $viewModel.isDeleteConfirmationPresented,
-                            titleVisibility: .visible) {
-            Button("Sil", role: .destructive) {
-                viewModel.delete()
-                dismiss()
-            }
-        } message: {
-            Text("Fiş görseli ve hatırlatmalar da silinir.")
         }
     }
 

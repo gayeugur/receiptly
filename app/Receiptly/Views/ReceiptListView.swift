@@ -36,6 +36,12 @@ struct ReceiptListView: View {
                 section("Yakında bitiyor", viewModel.endingSoon)
                 section("Aktif", viewModel.active)
                 section("Süresi dolanlar", viewModel.expired)
+                // Satır olarak kartın altında durur; overlay olsaydı klavye açılınca kartın arkasına kayardı.
+                if viewModel.hasNoSearchResults {
+                    ContentUnavailableView.search(text: viewModel.searchText)
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
+                }
             }
             .searchable(text: $viewModel.searchText, isPresented: $isSearchActive,
                         prompt: Text("Ürün ya da mağaza ara"))
@@ -46,8 +52,6 @@ struct ReceiptListView: View {
             .overlay {
                 if viewModel.isEmpty {
                     emptyState
-                } else if viewModel.hasNoSearchResults {
-                    ContentUnavailableView.search(text: viewModel.searchText)
                 }
             }
             .overlay {

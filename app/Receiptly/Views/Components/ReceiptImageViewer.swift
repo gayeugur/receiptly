@@ -18,7 +18,16 @@ struct ReceiptImageViewer: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(Color.black)
                 .toolbar {
-                    Button("Kapat") { dismiss() }
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button("Kapat") { dismiss() }
+                    }
+                    // Paylaşım menüsü "Resmi Kaydet" ve "Dosyalara Kaydet" seçeneklerini de içerir.
+                    ToolbarItem(placement: .topBarTrailing) {
+                        ShareLink(item: Image(uiImage: image),
+                                  preview: SharePreview("Fiş", image: Image(uiImage: image))) {
+                            Label("Paylaş", systemImage: "square.and.arrow.up")
+                        }
+                    }
                 }
                 .toolbarBackground(.hidden, for: .navigationBar)
         }
