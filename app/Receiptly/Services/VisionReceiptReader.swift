@@ -56,7 +56,12 @@ struct VisionReceiptReader: ReceiptReading {
 
         let observations = try await request.perform(on: downscaled(cgImage), orientation: orientation)
         let lines = observations.compactMap { observation in
-            observation.topCandidates(1).first.map { OCRLine(text: $0.string, box: observation.boundingBox.cgRect) }
+            observation.topCandidates(1).first.map { candidate in
+                // Eğik fotoğrafta satırları doğru eşlemek için satırın eğimi
+                let dx = observation.topRight.x - observation.topLeft.x
+                let slope = dx > 0 ? (observation.topRight.y - observation.topLeft.y) / dx : 0
+                return OCRLine(text: candidate.string, box: observation.boundingBox.cgRect, slope: slope)
+            }
         }
 
         let fields = ReceiptParser.parse(lines)

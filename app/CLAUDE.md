@@ -46,7 +46,10 @@ AppStore/               Mağaza metinleri (TR/EN), gizlilik politikası, ekran g
 ## Fiş okuma (`ReceiptParser`)
 
 - Vision sol ve sağ sütunu ayrı parçalar olarak döndürür; `rows(from:)` parçaları yüksekliğe göre gerçek satırlara birleştirir. Tüm kurallar bu satırlar üzerinde çalışır.
-- Tutar: öncelik `GENEL TOPLAM` > `ÖDENECEK` > `TOPLAM`; `ARA TOPLAM`, `KDV` atlanır. Tek ürünlü fişte ürüne ödenen toplam yazılır.
+- Eğik fotoğraf: fişin eğimi uzun satırların `slope` değerinden (ağırlıklı medyan) bulunur ve satırlar buna göre hizalanır. Vision kısa parçalarda eğimi çoğu zaman tam 0 döndürür; bunlar hesaba katılmaz.
+- Tutar biçimleri: `24.999,00`, `18.999, 00` (OCR boşluğu), `$1,099.00`, kuruşsuz yalnızca `TL`/`₺` ile (`1.250 TL`). Rakam arasındaki `O` sıfır, harf arasındaki `0` O sayılır.
+- Toplam: öncelik `GENEL TOPLAM` > `ÖDENECEK` > `VERGİLER DAHİL` > `TOPLAM` > `TUTAR` > kart ödemesi; ara toplam, KDV, taksit, indirim satırları atlanır. Tutar etiketin alt satırında olabilir. Tek ürünlü fişte ürüne ödenen toplam yazılır; tek ürünün fiyatı okunamadıysa adı toplamla önerilir.
+- Tarih: `TARİH`/`DATE` satırı önce; `gg.aa.yyyy`, `yyyy-aa-gg`, ABD `aa/gg/yyyy` (gün 12'yi aşıyorsa), `3 Şubat 2025`, `March 3, 2025`.
 - Ürünler: isim ve fiyat aynı satırda, fiyat bir alt satırda ya da isim iki satıra bölünmüş olabilir; adres satırları (`looksLikeAddress`) isme karışmaz. 5+ haneli sayılar (barkod) atılır, model numaraları kalır.
 - Karşılaştırmalarda `upper(_:)` kullan (Türkçe büyük harf + aksan katlama).
 - Kural değiştirirken `ReceiptParser.swift`'i tek başına bir Mac betiğiyle derleyip ürettiğin örnek fiş görselleri üzerinde eski ve yeni sonucu karşılaştır; mevcut fişlerin bozulmadığını doğrula.
