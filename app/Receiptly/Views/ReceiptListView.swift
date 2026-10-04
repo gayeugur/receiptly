@@ -1,6 +1,7 @@
 import SwiftUI
 import PhotosUI
 import TipKit
+import UniformTypeIdentifiers
 
 struct ReceiptListView: View {
     @State private var viewModel: ReceiptListViewModel
@@ -98,6 +99,17 @@ struct ReceiptListView: View {
                     .ignoresSafeArea()
             }
             .photosPicker(isPresented: $viewModel.isPhotoPickerPresented, selection: $photoItem, matching: .images)
+            .fileImporter(isPresented: $viewModel.isPDFImporterPresented, allowedContentTypes: [.pdf]) { result in
+                guard case .success(let url) = result else { return }
+                let accessing = url.startAccessingSecurityScopedResource()
+                defer { if accessing { url.stopAccessingSecurityScopedResource() } }
+                viewModel.didPickPDF(try? Data(contentsOf: url))
+            }
+            .alert("PDF açılamadı", isPresented: $viewModel.isPDFProblemPresented) {
+                Button("Tamam", role: .cancel) {}
+            } message: {
+                Text("Dosya bozuk ya da parola korumalı olabilir.")
+            }
             .onChange(of: photoItem) { _, item in
                 guard let item else { return }
                 viewModel.willLoadPhoto()
@@ -144,6 +156,7 @@ struct ReceiptListView: View {
             Button("Fişi tara", systemImage: "doc.viewfinder") { add(viewModel.startScan) }
         }
         Button("Fotoğraftan oku", systemImage: "photo") { add(viewModel.startPhotoPick) }
+        Button("PDF'den oku", systemImage: "doc.richtext") { add(viewModel.startPDFPick) }
         Button("Manuel ekle", systemImage: "square.and.pencil") { add(viewModel.startManualEntry) }
     }
 

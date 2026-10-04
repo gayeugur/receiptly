@@ -563,6 +563,23 @@
         }
       }
     },
+    "Dosya bozuk ya da parola korumalı olabilir." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file may be damaged or password-protected."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dosya bozuk ya da parola korumalı olabilir."
+          }
+        }
+      }
+    },
     "Düzenle" : {
       "localizations" : {
         "en" : {
@@ -1219,6 +1236,9 @@
         }
       }
     },
+    "Key" : {
+      "extractionState" : "manual"
+    },
     "Mağaza" : {
       "localizations" : {
         "en" : {
@@ -1312,6 +1332,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paylaş"
+          }
+        }
+      }
+    },
+    "PDF açılamadı" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't open PDF"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDF açılamadı"
+          }
+        }
+      }
+    },
+    "PDF'den oku" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read from PDF"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDF'den oku"
           }
         }
       }

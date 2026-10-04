@@ -24,6 +24,8 @@ final class ReceiptListViewModel {
     var isPhotoPickerPresented = false
     /// Galeriden seçilen fotoğraf yüklenirken (ör. iCloud'dan inerken) gösterilir.
     private(set) var isLoadingPhoto = false
+    var isPDFImporterPresented = false
+    var isPDFProblemPresented = false
     /// Tarayıcı kapanınca açılacak form için bekleyen görsel ve okuması.
     private var scannedImage: UIImage?
     private var scannedRead: Task<ReceiptScanResult, Error>?
@@ -134,6 +136,22 @@ final class ReceiptListViewModel {
     }
     func startPhotoPick() { isPhotoPickerPresented = true }
     func startManualEntry() { formRoute = FormRoute() }
+    
+    func startPDFPick() { isPDFImporterPresented = true }
+
+    func didPickPDF(_ data: Data?) {
+        guard let data else { isPDFProblemPresented = true; return }
+        isLoadingPhoto = true
+        Task {
+            let image = await PDFPageRenderer.firstPageImage(from: data)
+            isLoadingPhoto = false
+            if let image {
+                formRoute = FormRoute(image: image, read: startReading(image))
+            } else {
+                isPDFProblemPresented = true
+            }
+        }
+    }
 
     /// Tarama bitti: önce tarayıcı kapatılır, form `scannerDidDismiss` içinde açılır.
     /// Tarayıcı kapanmadan yeni bir ekran açmaya çalışmak sessizce başarısız olur.
