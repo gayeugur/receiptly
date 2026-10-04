@@ -8,6 +8,7 @@ struct ReceiptListView: View {
     @State private var photoItem: PhotosPickerItem?
     @Environment(\.openURL) private var openURL
     @State private var isSearchActive = false
+    @FocusState private var isSearchFocused: Bool
     /// İpuçları sırayla gösterilir: önce "+" düğmesi, sonra liste.
     @State private var tips = TipGroup(.ordered) {
         AddReceiptTip()
@@ -46,9 +47,13 @@ struct ReceiptListView: View {
             }
             .searchable(text: $viewModel.searchText, isPresented: $isSearchActive,
                         prompt: Text("Ürün ya da mağaza ara"))
+            .searchFocused($isSearchFocused)
+            .onChange(of: isSearchFocused) { closeSearchIfIdle() }
             .onChange(of: viewModel.searchText) { old, new in
-                // Alandaki ⊗ metnin tamamını birden siler; bunu tek harf silmekten ayırıp aramayı kapatıyoruz.
-                if new.isEmpty && old.count > 1 { isSearchActive = false }
+                // iOS 18-25: alandaki ⊗ metnin tamamını birden siler; bunu tek harf silmekten ayırıp aramayı kapatıyoruz.
+                // iOS 26'da ayrı bir X düğmesi var; onun için aşağıdaki closeSearchIfIdle devreye girer.
+                if #unavailable(iOS 26.0), new.isEmpty && old.count > 1 { isSearchActive = false }
+                closeSearchIfIdle()
             }
             .overlay {
                 if viewModel.isEmpty {
@@ -80,15 +85,9 @@ struct ReceiptListView: View {
                         Image(systemName: "ellipsis.circle")
                     }
                 }
-                ToolbarItem(placement: .primaryAction) {
-                    Menu {
-                        addButtons
-                    } label: {
-                        Image(systemName: "plus")
-                    }
-                    .popoverTip(tips.currentTip as? AddReceiptTip)
-                }
             }
+            // iOS 26'da alt çubuk, daha eski sürümlerde sağ üstte "+" menüsü
+            .modifier(AddToolbar(addMenu: addMenu))
             .sheet(isPresented: $viewModel.isScanTipPresented, onDismiss: viewModel.scanTipDidDismiss) {
                 ScanTipView(hideNextTime: $viewModel.hideScanTipNextTime,
                             onStart: viewModel.confirmScanTip,
@@ -160,6 +159,21 @@ struct ReceiptListView: View {
         Button("Manuel ekle", systemImage: "square.and.pencil") { add(viewModel.startManualEntry) }
     }
 
+    /// Klavye kapanmış ve arama boşsa aramayı tamamen kapatır. Aksi halde X'e ilk basış yalnızca
+    /// klavyeyi indirip aramayı "açık ama odaksız" bırakıyor, ikinci basış gerekiyordu.
+    private func closeSearchIfIdle() {
+        if !isSearchFocused && viewModel.searchText.isEmpty { isSearchActive = false }
+    }
+
+    private var addMenu: some View {
+        Menu {
+            addButtons
+        } label: {
+            Label("Fiş ekle", systemImage: "plus")
+        }
+        .popoverTip(tips.currentTip as? AddReceiptTip)
+    }
+
     /// Kullanıcı ekleme yolunu bulduysa "+" ipucuna gerek kalmaz.
     private func add(_ action: () -> Void) {
         AddReceiptTip().invalidate(reason: .actionPerformed)
@@ -171,6 +185,29 @@ struct ReceiptListView: View {
             Label("Henüz kayıt yok", systemImage: "doc.text.viewfinder")
         } description: {
             Text("Fişini ya da faturanı ekle, garantisi bitmeden hatırlatalım.")
+        }
+    }
+}
+
+/// Hedef iOS 18.6 olduğu için iOS 26 API'leri burada tek yerde `#available` ile ayrılır.
+/// iOS 26+: arama alt çubukta cam bir hap, yanında yuvarlak "+" düğmesi. Daha eski: sağ üstte "+".
+private struct AddToolbar<AddMenu: View>: ViewModifier {
+    let addMenu: AddMenu
+
+    func body(content: Content) -> some View {
+        if #available(iOS 26.0, *) {
+            content
+                .toolbar {
+                    DefaultToolbarItem(kind: .search, placement: .bottomBar)
+                    ToolbarSpacer(.flexible, placement: .bottomBar)
+                    ToolbarItem(placement: .bottomBar) { addMenu }
+                }
+                .searchToolbarBehavior(.minimize)
+        } else {
+            content
+                .toolbar {
+                    ToolbarItem(placement: .primaryAction) { addMenu }
+                }
         }
     }
 }
