@@ -67,7 +67,7 @@ struct ReceiptListView: View {
                         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 }
             }
-            .navigationTitle("Fişle")
+            .navigationTitle("Saklafiş")
             .navigationDestination(for: Receipt.self) { receipt in
                 ReceiptDetailView(viewModel: viewModel.makeDetailViewModel(for: receipt))
                     .onAppear { ReceiptRowTip().invalidate(reason: .actionPerformed) }
@@ -126,7 +126,7 @@ struct ReceiptListView: View {
                 }
                 Button("Vazgeç", role: .cancel) {}
             } message: {
-                Text("Şu an: \(viewModel.currentLanguageName)\n\nDili Ayarlar > Fişle > Dil bölümünden değiştirebilirsin. Bu seçenek görünmüyorsa önce Ayarlar > Genel > Dil ve Bölge'ye İngilizceyi ya da Türkçeyi ekle.")
+                Text("Şu an: \(viewModel.currentLanguageName)\n\nDili Ayarlar > Saklafiş > Dil bölümünden değiştirebilirsin. Bu seçenek görünmüyorsa önce Ayarlar > Genel > Dil ve Bölge'ye İngilizceyi ya da Türkçeyi ekle.")
             }
             .onAppear(perform: viewModel.onAppear)
             .task(id: viewModel.isEmpty) { ReceiptRowTip.hasReceipts = !viewModel.isEmpty }

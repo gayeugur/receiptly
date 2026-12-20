@@ -807,7 +807,7 @@
         }
       }
     },
-    "Fişle" : {
+    "Saklafiş" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -818,7 +818,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fişle"
+            "value" : "Saklafiş"
           }
         }
       }
@@ -1469,7 +1469,7 @@
         }
       }
     },
-    "Şu an: %@\n\nDili Ayarlar > Fişle > Dil bölümünden değiştirebilirsin. Bu seçenek görünmüyorsa önce Ayarlar > Genel > Dil ve Bölge'ye İngilizceyi ya da Türkçeyi ekle." : {
+    "Şu an: %@\n\nDili Ayarlar > Saklafiş > Dil bölümünden değiştirebilirsin. Bu seçenek görünmüyorsa önce Ayarlar > Genel > Dil ve Bölge'ye İngilizceyi ya da Türkçeyi ekle." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1480,7 +1480,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Şu an: %@\n\nDili Ayarlar > Fişle > Dil bölümünden değiştirebilirsin. Bu seçenek görünmüyorsa önce Ayarlar > Genel > Dil ve Bölge'ye İngilizceyi ya da Türkçeyi ekle."
+            "value" : "Şu an: %@\n\nDili Ayarlar > Saklafiş > Dil bölümünden değiştirebilirsin. Bu seçenek görünmüyorsa önce Ayarlar > Genel > Dil ve Bölge'ye İngilizceyi ya da Türkçeyi ekle."
           }
         }
       }

@@ -93,7 +93,7 @@ final class ReceiptListViewModel {
         return locale.localizedString(forLanguageCode: code)?.capitalized(with: locale) ?? code
     }
 
-    /// Dil, iOS'un uygulamaya özel dil ayarından değiştirilir (Ayarlar > Fişle > Dil).
+    /// Dil, iOS'un uygulamaya özel dil ayarından değiştirilir (Ayarlar > Saklafiş > Dil).
     /// Uygulama içinde ayrı bir dil seçimi tutmak yerine sistemin ayarını kullanmak
     /// tarih, para biçimi ve bildirimlerin de doğru dile geçmesini sağlar.
     var appSettingsURL: URL? { URL(string: UIApplication.openSettingsURLString) }

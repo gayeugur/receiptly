@@ -32,7 +32,7 @@ nonisolated enum ReceiptExport {
 
         // BOM, Excel'in Türkçe karakterleri doğru açması için
         let csv = "\u{FEFF}" + rows.joined(separator: "\n")
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(String(localized: "Fişle")).csv")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(String(localized: "Saklafiş")).csv")
         do {
             try csv.write(to: url, atomically: true, encoding: .utf8)
             return url

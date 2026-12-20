@@ -1,7 +1,7 @@
-# Covertill · Fişle
+# Covertill · Saklafiş
 
 Fişini fotoğrafla, garanti ve iade sürelerini takip et, süre dolmadan hatırlatma al.
-Uygulamanın adı dile göre değişir: Türkçede **Fişle**, İngilizcede **Covertill**. Proje adı Receiptly.
+Uygulamanın adı dile göre değişir: Türkçede **Saklafiş**, İngilizcede **Covertill**. Proje adı Receiptly.
 
 *An iOS app that reads receipts on-device and reminds you before warranty and return periods expire. Turkish and English.*
 
