@@ -1,7 +1,7 @@
-# Receiptly · Fişle
+# Covertill · Fişle
 
 Fişini fotoğrafla, garanti ve iade sürelerini takip et, süre dolmadan hatırlatma al.
-Uygulamanın adı dile göre değişir: Türkçede **Fişle**, İngilizcede **Receiptly**. Proje adı Receiptly.
+Uygulamanın adı dile göre değişir: Türkçede **Fişle**, İngilizcede **Covertill**. Proje adı Receiptly.
 
 *An iOS app that reads receipts on-device and reminds you before warranty and return periods expire. Turkish and English.*
 
@@ -9,7 +9,7 @@ Uygulamanın adı dile göre değişir: Türkçede **Fişle**, İngilizcede **Re
 
 - **Fiş okuma** — VisionKit belge tarayıcısı ya da galeriden fotoğraf. Mağaza, tarih, ürünler ve tutarlar cihaz üzerinde (Vision) okunur.
 - **Birden fazla ürün** — fişteki her ürün ayrı kayıt olur; garantisi olmayanlar işaretten çıkarılabilir.
-- **Garanti ve iade** — varsayılan 2 yıl (Türkiye'deki yasal süre) ya da 30 gün; gün/ay/yıl olarak süre veya doğrudan bitiş tarihi.
+- **Garanti ve iade** — varsayılan 2 yıl (garanti belgesi zorunlu ürünlerde yasal alt sınır) ya da 14 gün (mesafeli satışta cayma süresi); gün/ay/yıl olarak süre veya doğrudan bitiş tarihi.
 - **Hatırlatmalar** — uzun sürelerde 30 gün önce, kısa sürelerde 3 gün önce ve bitiş günü; zaman duyarlı yerel bildirimler.
 - **Arama ve dışa aktarma** — ürün/mağazaya göre arama (Türkçe karakter duyarsız), tüm kayıtları CSV olarak dışa aktarma.
 - **Gizlilik** — hesap yok, sunucu yok, analiz yok. Tüm veriler cihazda (SwiftData).

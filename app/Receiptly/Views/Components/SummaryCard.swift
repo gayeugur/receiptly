@@ -10,7 +10,7 @@ struct SummaryCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
-                Label("Güvencede", systemImage: "checkmark.shield.fill")
+                Label("Takipte", systemImage: "clock.fill")
                     .font(.caption.weight(.medium))
                     .opacity(0.75)
                 Spacer()

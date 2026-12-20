@@ -259,7 +259,7 @@
 				DEVELOPMENT_TEAM = LXLATYPP3P;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Receiptly;
+				INFOPLIST_KEY_CFBundleDisplayName = Covertill;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Fiş ve faturaları taramak için kamera kullanılır.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Fiş görselini Fotoğraflar'a kaydetmek için kullanılır.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -272,7 +272,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 1.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.gayeugur.receiptly;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -301,7 +301,7 @@
 				DEVELOPMENT_TEAM = LXLATYPP3P;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Receiptly;
+				INFOPLIST_KEY_CFBundleDisplayName = Covertill;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Fiş ve faturaları taramak için kamera kullanılır.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Fiş görselini Fotoğraflar'a kaydetmek için kullanılır.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -314,7 +314,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 1.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.gayeugur.receiptly;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;

@@ -10,7 +10,7 @@ final class Receipt {
     var amount: Double?
     /// Garanti mi, iade süresi mi? Bu alan eklenmeden önceki kayıtlar garanti sayılır.
     var kindRaw: String = ReceiptKind.warranty.rawValue
-    /// Garanti/iade süresinin sayısı (ör. 2 yıl, 30 gün). Türkiye'de yasal garanti süresi 2 yıldır.
+    /// Garanti/iade süresinin sayısı (ör. 2 yıl, 30 gün). Garanti belgesi zorunlu ürünlerde en az 2 yıldır.
     /// Eskiden yalnızca yıl tutulduğu için alanın veritabanındaki adı "warrantyYears";
     /// eski kayıtlar birim varsayılanıyla (yıl) aynen okunur.
     @Attribute(originalName: "warrantyYears") var durationValue: Int
@@ -95,11 +95,12 @@ enum ReceiptKind: String, CaseIterable, Identifiable {
         }
     }
 
-    /// Türkiye'de yasal garanti 2 yıl; mağaza iadeleri çoğunlukla 30 gün.
+    /// Garanti belgesi zorunlu ürünlerde en az 2 yıl; mesafeli satışta cayma hakkı 14 gün.
+    /// İade için kısa süre seçilir ki hatırlatma yasal süre bittikten sonra gelmesin.
     var defaultDuration: (value: Int, unit: DurationUnit) {
         switch self {
         case .warranty: (2, .year)
-        case .returnWindow: (30, .day)
+        case .returnWindow: (14, .day)
         }
     }
 

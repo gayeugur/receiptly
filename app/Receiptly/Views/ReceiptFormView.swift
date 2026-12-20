@@ -138,6 +138,16 @@ struct ReceiptFormView: View {
             }
         } header: {
             Text(viewModel.durationSectionTitle)
+        } footer: {
+            VStack(alignment: .leading, spacing: 4) {
+                switch viewModel.kind {
+                case .warranty:
+                    Text("Garanti belgesi zorunlu ürünlerde garanti Türkiye'de en az 2 yıldır. Belgende daha uzun bir süre yazıyorsa onu seç. Tamirde geçen süre garantiye eklenir.")
+                case .returnWindow:
+                    Text("İnternetten alışverişte cayma hakkı genelde teslimden itibaren 14 gündür; bazı ürünlerde yoktur. Mağazadan alışverişte iade süresini mağazanın koşulları belirler.")
+                }
+                Text("Süreler bilgilendirme amaçlıdır, hukuki tavsiye değildir. Belgeni ve satıcının koşullarını kontrol et. Bildirimler gecikebilir veya gelmeyebilir.")
+            }
         }
     }
 

@@ -2,7 +2,7 @@
 
 Garanti ve iade sürelerini takip eden iOS uygulaması. Fişi fotoğraflar, cihaz üzerinde okur, süre dolmadan yerel bildirimle hatırlatır. Sunucu, hesap, analiz yok; veriler SwiftData ile cihazda.
 
-- **Adlar:** proje/target/scheme `Receiptly`; kullanıcıya görünen ad dile göre değişir — Türkçe **Fişle**, İngilizce **Receiptly** (`InfoPlist.xcstrings`). Bundle ID `com.gayeugur.receiptly`; değiştirme.
+- **Adlar:** proje/target/scheme `Receiptly`; kullanıcıya görünen ad dile göre değişir — Türkçe **Fişle**, İngilizce **Covertill** (`InfoPlist.xcstrings`). Bundle ID `com.gayeugur.receiptly`; değiştirme.
 - **Hedef:** iOS 26.5+, Xcode 26.6+, SwiftUI + SwiftData + Vision + VisionKit + TipKit. Harici paket yok.
 - **Eşzamanlılık:** `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`. Ana iş parçacığına bağlı olmaması gereken saf yardımcılar (`Format`, `ReceiptParser`, `ReceiptExport`) `nonisolated`; ağır OCR işi `@concurrent`.
 

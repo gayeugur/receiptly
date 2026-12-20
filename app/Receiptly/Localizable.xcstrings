@@ -812,7 +812,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Receiptly"
+            "value" : "Covertill"
           }
         },
         "tr" : {
@@ -999,18 +999,18 @@
         }
       }
     },
-    "Güvencede" : {
+    "Takipte" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Covered"
+            "value" : "Tracked"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Güvencede"
+            "value" : "Takipte"
           }
         }
       }
@@ -1258,19 +1258,34 @@
         }
       }
     },
-    "Mağaza iadeleri genelde 14–30 gündür. İnternetten alışverişte cayma hakkı 14 gündür." : {
-      "extractionState" : "stale",
+    "İnternetten alışverişte cayma hakkı genelde teslimden itibaren 14 gündür; bazı ürünlerde yoktur. Mağazadan alışverişte iade süresini mağazanın koşulları belirler." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Store returns are usually 14–30 days. Online purchases have a 14-day right of withdrawal."
+            "value" : "Online purchases in Türkiye usually have a 14-day right of withdrawal from delivery; some products are excluded. For in-store purchases, the store's policy sets the return period."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mağaza iadeleri genelde 14–30 gündür. İnternetten alışverişte cayma hakkı 14 gündür."
+            "value" : "İnternetten alışverişte cayma hakkı genelde teslimden itibaren 14 gündür; bazı ürünlerde yoktur. Mağazadan alışverişte iade süresini mağazanın koşulları belirler."
+          }
+        }
+      }
+    },
+    "Süreler bilgilendirme amaçlıdır, hukuki tavsiye değildir. Belgeni ve satıcının koşullarını kontrol et. Bildirimler gecikebilir veya gelmeyebilir." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periods are for information only and are not legal advice. Check your document and the seller's terms. Notifications may be delayed or may not arrive."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Süreler bilgilendirme amaçlıdır, hukuki tavsiye değildir. Belgeni ve satıcının koşullarını kontrol et. Bildirimler gecikebilir veya gelmeyebilir."
           }
         }
       }
@@ -1459,7 +1474,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Current: %@\n\nYou can change the language in Settings > Receiptly > Language. If you don't see this option, first add English or Turkish in Settings > General > Language & Region."
+            "value" : "Current: %@\n\nYou can change the language in Settings > Covertill > Language. If you don't see this option, first add English or Turkish in Settings > General > Language & Region."
           }
         },
         "tr" : {
@@ -1630,19 +1645,18 @@
         }
       }
     },
-    "Türkiye'de yasal garanti süresi 2 yıldır. Belgede farklı bir süre yazıyorsa onu seç." : {
-      "extractionState" : "stale",
+    "Garanti belgesi zorunlu ürünlerde garanti Türkiye'de en az 2 yıldır. Belgende daha uzun bir süre yazıyorsa onu seç. Tamirde geçen süre garantiye eklenir." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The statutory warranty in Türkiye is 2 years. If your document states a different period, choose that."
+            "value" : "In Türkiye, products that require a warranty certificate have at least a 2-year warranty. If your document states a longer period, choose that. Time spent in repair is added to the warranty."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Türkiye'de yasal garanti süresi 2 yıldır. Belgede farklı bir süre yazıyorsa onu seç."
+            "value" : "Garanti belgesi zorunlu ürünlerde garanti Türkiye'de en az 2 yıldır. Belgende daha uzun bir süre yazıyorsa onu seç. Tamirde geçen süre garantiye eklenir."
           }
         }
       }

@@ -29,7 +29,7 @@ struct ReceiptDetailView: View {
                 }
             }
 
-            Section(receipt.kind.title) {
+            Section {
                 if let duration = viewModel.durationText {
                     infoRow("Süre", duration, icon: receipt.kind.icon)
                 }
@@ -37,6 +37,10 @@ struct ReceiptDetailView: View {
                 if let reminder = viewModel.reminderText {
                     infoRow("Hatırlatma", reminder, icon: "bell")
                 }
+            } header: {
+                Text(receipt.kind.title)
+            } footer: {
+                Text("Süreler bilgilendirme amaçlıdır, hukuki tavsiye değildir. Belgeni ve satıcının koşullarını kontrol et. Bildirimler gecikebilir veya gelmeyebilir.")
             }
 
             if let image = viewModel.image {

@@ -33,7 +33,7 @@ final class ReceiptFormViewModel {
     private var chosenEndDate: Date?
 
     /// "Bitiş tarihi" sekmesindeki tarih. Kullanıcı seçmediyse seçili türün süresine göre hesaplanır:
-    /// garanti 2 yıl, iade 30 gün sonrası. Böylece sekme değiştirince tarih bugüne düşmez.
+    /// garanti 2 yıl, iade 14 gün sonrası. Böylece sekme değiştirince tarih bugüne düşmez.
     var customEndDate: Date {
         get { chosenEndDate ?? Receipt.endDate(from: purchaseDate, value: durationValue, unit: durationUnit) }
         set { chosenEndDate = newValue }
